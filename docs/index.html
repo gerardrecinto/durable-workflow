@@ -64,7 +64,7 @@ html.pl header,html.pl nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:bl
 <p><b>Durable execution:</b> the workflow function holds no state of its own. Its progress is the event history stored by the server, so a new worker rebuilds it by replaying that history and carries on. In the last scenario the first worker is stopped mid-charge; the second worker does not repeat the reservation and the card is charged once.</p>
 <p><b>Activities run at least once:</b> after a lost worker the charge is attempted again. The idempotency key is what keeps that from double charging, so side effects must be idempotent.</p>
 <p><b>Determinism and versioning:</b> the test suite replays every recorded history against the current code (passes), against a version that adds a step behind <code>workflow.GetVersion</code> (passes) and against one that adds the same step with no version marker (rejected with Temporal's non-determinism error, code TMPRL1100).</p>
-<p><b>Not covered:</b> multi-cluster namespaces, child workflows and continue-as-new at scale, Temporal Cloud, and any load testing. I have not run Temporal in production. Cadence and Windmill are compared in the README from their documentation only.</p>
+<p><b>Not covered:</b> multi-cluster namespaces, child workflows and continue-as-new at scale, Temporal Cloud, and any load testing. Cadence and Windmill are compared in the README from their documentation only.</p>
 </div>
 <h2>References</h2>
 <div class="card"><ul>
