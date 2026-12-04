@@ -1,8 +1,8 @@
-# durable-workflow-lab
+# durable-workflow
 
 An order saga on [Temporal](https://docs.temporal.io/), tested against a real Temporal dev server, with the recorded event histories published as a timeline viewer.
 
-**Live demo:** https://gerardrecinto.github.io/durable-workflow-lab/ shows the actual event history of six runs: happy path, transient failure retried, declined card, late failure unwinding earlier steps, cancel signal during a durable timer, and a worker that dies mid-activity while a second worker resumes.
+**Live demo:** https://gerardrecinto.github.io/durable-workflow/ shows the actual event history of six runs: happy path, transient failure retried, declined card, late failure unwinding earlier steps, cancel signal during a durable timer, and a worker that dies mid-activity while a second worker resumes.
 
 Nothing here is mocked: tests start the Temporal CLI dev server (server 1.32) and use the same history and replay machinery as a production cluster.
 
